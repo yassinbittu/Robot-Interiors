@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robot Interiors | End to End Solutions</title>
+<meta name="claude:search" content="Immersive 3D website for Robot Interiors, a modular furniture and interior design company. A scroll-driven walkthrough moves a camera through a living room, kitchen, bedroom, wardrobe, TV unit and false ceiling, followed by services, project gallery, video portfolio, process timeline and contact form. Dark walnut and gold luxury showroom look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Robot Interiors: modular wardrobes, kitchens, TV units, false ceilings and complete interior solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171411;--walnut:#2B211B;--wood:#6B4534;--gold:#B58A58;--sand:#E9E0D3;--ivory:#F8F5EF;--bg:var(--ink);--fg:var(--ivory);--mut:#b9ad9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;height:auto}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--ivory);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0;line-height:1.02}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;background:linear-gradient(#171411cc,transparent)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.14em;text-decoration:none;font-weight:600}
+.logo i{font-style:normal;color:var(--gold)}
+nav .links{display:flex;gap:28px;font-size:14px}
+nav .links a{text-decoration:none;color:var(--sand);opacity:.85}
+nav .links a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:15px 30px;border:1px solid var(--gold);color:var(--ivory);background:transparent;text-decoration:none;font-size:15px;letter-spacing:.04em;transition:background .3s,color .3s}
+.btn.fill{background:var(--gold);color:var(--ink)}
+.btn:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+#walk{position:relative;height:720vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 60%,#4a3326,#171411 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#veil{position:absolute;inset:0;background:linear-gradient(90deg,#171411d9 0%,#17141100 55%),linear-gradient(0deg,#171411cc,transparent 40%);pointer-events:none}
+#hero{position:absolute;left:5vw;bottom:14vh;max-width:760px}
+#hero h1{font-size:clamp(46px,8.2vw,124px)}
+#hero p{font-size:clamp(17px,1.6vw,21px);color:var(--sand);max-width:480px;margin:22px 0 32px}
+#hero .row{display:flex;gap:14px;flex-wrap:wrap}
+#cap{position:absolute;right:5vw;bottom:14vh;width:min(360px,80vw);text-align:left;opacity:0;pointer-events:none}
+#cap h2{font-size:clamp(34px,4vw,56px)}
+#cap p{color:var(--sand);margin:12px 0 0}
+#bar{position:absolute;left:5vw;right:5vw;bottom:5vh;height:1px;background:#ffffff26}
+#bar b{display:block;height:1px;width:0;background:var(--gold)}
+#load{position:fixed;inset:0;z-index:99;background:var(--ink);display:grid;place-items:center;text-align:center;transition:opacity 1s}
+#load .logo{font-size:clamp(30px,6vw,64px)}
+#load small{display:block;color:var(--gold);letter-spacing:.2em;margin-top:8px}
+section.blk{padding:clamp(80px,12vw,160px) 5vw;position:relative}
+.light{background:var(--ivory);color:var(--ink)}
+.light .mut{color:#6a5b4d}
+h2.big{font-size:clamp(40px,6vw,88px);max-width:900px}
+.mut{color:var(--mut);max-width:560px}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.sv article{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--walnut);cursor:pointer;border:0;color:inherit;text-align:left;padding:0}
+.sv .ph{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sv article:hover .ph,.sv article:focus-within .ph{transform:scale(1.08)}
+.sv .tx{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,#171411f2 70%)}
+.sv h3{font-size:34px}
+.sv p{margin:8px 0 14px;font-size:15px;color:var(--sand)}
+.sv a{color:var(--gold);font-size:15px;text-decoration:none;border-bottom:1px solid var(--gold)}
+.mas{columns:3;column-gap:14px;margin-top:56px}
+.mas button{display:block;width:100%;margin:0 0 14px;border:0;padding:0;position:relative;overflow:hidden;color:var(--ivory);text-align:left;break-inside:avoid;background:var(--walnut)}
+.mas .ph{position:absolute;inset:0;transition:transform .8s}
+.mas button:hover .ph{transform:scale(1.06)}
+.mas span{position:absolute;left:18px;bottom:16px;font-family:'Cormorant Garamond',serif;font-size:26px;text-shadow:0 2px 14px #000}
+.vid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.vc{background:none;border:0;padding:0;color:inherit;text-align:left}
+.vc .th{aspect-ratio:16/9;position:relative;overflow:hidden;display:grid;place-items:center}
+.vc .pl{width:68px;height:68px;border-radius:50%;background:#171411b3;border:1px solid var(--gold);display:grid;place-items:center;transition:transform .3s,background .3s;backdrop-filter:blur(6px)}
+.vc:hover .pl{transform:scale(1.12);background:var(--gold)}
+.vc .pl svg{fill:var(--ivory);margin-left:4px}
+.vc .du{position:absolute;right:10px;bottom:8px;font-size:13px;background:#171411cc;padding:2px 8px}
+.vc h3{font-size:28px;margin-top:14px}
+.vc small{color:var(--mut);font-size:14px}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border-top:1px solid #17141133}
+.why div{padding:30px 22px 10px 0}
+.why svg{width:34px;height:34px;stroke:var(--wood);fill:none;stroke-width:1.2}
+.why h3{font-size:28px;margin:18px 0 8px}
+.why p{margin:0;font-size:15px;color:#6a5b4d}
+.tl{margin-top:60px;position:relative;max-width:820px}
+.tl::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:1px;background:#ffffff26}
+.tl .fill{position:absolute;left:23px;top:0;width:1px;height:0;background:var(--gold)}
+.st{display:flex;gap:30px;padding:0 0 46px;position:relative}
+.st b{flex:none;width:47px;height:47px;border-radius:50%;background:var(--ink);border:1px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold)}
+.st h3{font-size:34px}
+.st p{margin:4px 0 0;color:var(--mut);max-width:480px}
+.ct{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;background:var(--walnut)}
+.ct h2{font-size:clamp(44px,6.4vw,96px)}
+.people{margin:34px 0;display:grid;gap:12px}
+.people a{text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:28px}
+.people a span{color:var(--gold)}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:14px;color:var(--mut)}
+input,select,textarea{width:100%;background:#171411;border:1px solid #ffffff2e;color:var(--ivory);padding:14px;font:inherit;margin-top:6px;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+footer{padding:36px 5vw;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.modal{position:fixed;inset:0;z-index:60;background:#0e0c0af2;display:none;padding:5vh 5vw;overflow:auto;backdrop-filter:blur(10px)}
+.modal.on{display:block;animation:fi .45s ease}
+@keyframes fi{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.x{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:5vw;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--ivory);font-size:22px;z-index:61}
+.pv{display:grid;grid-template-columns:1.5fr 1fr;gap:5vw;align-items:center;min-height:90vh}
+.pv .im{aspect-ratio:4/3;width:100%}
+.pv h2{font-size:clamp(40px,5vw,72px)}
+.pv dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:26px 0 0}
+.pv dt{color:var(--gold)}
+.pv dd{margin:0}
+.vf{max-width:1100px;margin:8vh auto 0;aspect-ratio:16/9;background:#000;display:grid;place-items:center;text-align:center;padding:20px}
+.vf iframe{width:100%;height:100%;border:0}
+#nogl{display:none}
+@media(max-width:900px){nav .links{display:none}.sv,.vid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.ct,.pv{grid-template-columns:1fr}.mas{columns:2}#cap{left:5vw;right:auto;bottom:22vh}#hero{bottom:10vh}}
+@media(max-width:560px){.sv,.vid,.why{grid-template-columns:1fr}.mas{columns:1}#walk{height:560vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><div><div class="logo">ROBOT <i>INTERIORS</i></div><small>End to End Solutions</small></div></div>
+<nav><a class="logo" href="#top">ROBOT <i>INTERIORS</i></a>
+<div class="links"><a href="#services">Specializations</a><a href="#projects">Projects</a><a href="#videos">Videos</a><a href="#process">Process</a><a class="btn" style="padding:9px 20px" href="#contact">Book a consultation</a></div></nav>
+
+<div id="walk"><div id="stage">
+<canvas id="gl" aria-label="3D walkthrough of a luxury interior showroom"></canvas><div id="veil"></div>
+<div id="hero"><h1>DESIGNING SPACES.<br>CREATING EXPERIENCES.</h1>
+<p>Experience the art of luxury interiors with Robot Interiors.</p>
+<div class="row"><a class="btn fill" href="#projects">Explore Our Interiors</a><a class="btn" href="#contact">Book a Free Consultation</a></div></div>
+<div id="cap"><h2></h2><p></p></div><div id="bar"><b></b></div>
+</div></div>
+
+<section class="blk" id="services"><h2 class="big">Everything a home needs, built by one team.</h2>
+<p class="mut">From the first measurement to the final handover, we design, manufacture and install it all.</p>
+<div class="sv" id="svc"></div></section>
+
+<section class="blk light" id="projects"><h2 class="big">Spaces we have shaped.</h2>
+<p class="mut">Select a project to see it full screen.</p><div class="mas" id="gal"></div></section>
+
+<section class="blk" id="videos"><h2 class="big">Watch our work come together.</h2>
+<p class="mut">Walkthroughs of completed homes, played from our YouTube channel.</p><div class="vid" id="vids"></div></section>
+
+<section class="blk light"><h2 class="big">Why homeowners choose Robot Interiors.</h2><div class="why" id="why"></div></section>
+
+<section class="blk" id="process"><h2 class="big">From conversation to keys in hand.</h2>
+<div class="tl" id="tl"><div class="fill"></div></div></section>
+
+<section class="blk ct" id="contact"><div><h2>LET'S CREATE A SPACE YOU'LL LOVE.</h2>
+<p class="mut" style="margin-top:22px">Your dream interiors begin with a conversation.</p>
+<div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn fill" id="callb" href="#">Call Now</a><a class="btn" id="wab" href="#" target="_blank" rel="noopener">WhatsApp Us</a><a class="btn" href="#cform">Book a Consultation</a></div>
+<div class="people" id="ppl"></div></div>
+<form id="cform"><label>Your name<input name="n" required autocomplete="name"></label>
+<label>Phone number<input name="p" type="tel" required autocomplete="tel"></label>
+<label>What do you need?<select name="s" id="ssel"></select></label>
+<label>Tell us about your space<textarea name="m"></textarea></label>
+<button class="btn fill" type="submit">Request a free consultation</button><small id="fmsg" class="mut" role="status"></small></form></section>
+<footer><span>© Robot Interiors. End to End Solutions.</span><span>Modular wardrobes, kitchens, TV units, doors, false ceilings and wood works.</span></footer>
+
+<div class="modal" id="pm" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><div class="pv" id="pvb"></div></div>
+<div class="modal" id="vm" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><div class="vf" id="vfb"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ===== CONTENT DATA: edit here, or later load from a FastAPI + PostgreSQL API with the same shapes ===== */
+const SITE={name:"Robot Interiors",tagline:"End to End Solutions",contacts:[{name:"Sree Ranjan",phone:"7702783777"},{name:"Ravinder",phone:"8008770879"}],countryCode:"91"};
+const WOODS=["#6B4534","#4a2f22","#8a5a3c","#3a281e","#a0703f","#5a3a2a"];
+const SERVICES=[
+ {t:"Modular Wardrobes",d:"Sliding and hinged wardrobes planned around how you dress and store.",c:0},
+ {t:"Modular Kitchens",d:"Smart layouts, durable finishes and fittings made for daily cooking.",c:1},
+ {t:"TV Units & Wall Units",d:"Wall-to-wall units with hidden wiring, shelves and warm accent lighting.",c:2},
+ {t:"Doors & Frames",d:"Solid, well-finished doors and frames that set the tone of each room.",c:3},
+ {t:"False Ceiling",d:"Cove lighting and layered ceiling designs that shape the mood of a room.",c:4},
+ {t:"Custom Wood Works",d:"Panelling, study units, pooja units and furniture made to your measurements.",c:5}];
+const PROJECTS=[ /* img: optional data: URI photo. Sample entries have no photo yet. */
+ {t:"Living room in walnut",cat:"Living Room",h:380,c:0,d:"A calm living space with a full-height walnut TV wall and warm indirect lighting.",meta:{Type:"Sample project",Scope:"TV wall, panelling, ceiling"}},
+ {t:"Island kitchen",cat:"Modular Kitchen",h:300,c:1,d:"An island layout with deep drawers, a stone counter and brass handles.",meta:{Type:"Sample project",Scope:"Full modular kitchen"}},
+ {t:"Master bedroom",cat:"Bedroom",h:340,c:2,d:"Upholstered headboard wall with floating side units and concealed lights.",meta:{Type:"Sample project",Scope:"Bed wall, wardrobe"}},
+ {t:"Floor to ceiling wardrobe",cat:"Wardrobe",h:420,c:3,d:"A seamless wardrobe wall with mirror panels and internal LED lighting.",meta:{Type:"Sample project",Scope:"Wardrobe"}},
+ {t:"Slatted TV unit",cat:"TV Unit",h:300,c:4,d:"Vertical wood slats with a floating console and a backlit niche.",meta:{Type:"Sample project",Scope:"TV unit"}},
+ {t:"Cove ceiling",cat:"False Ceiling",h:350,c:5,d:"A layered false ceiling with cove lighting and a central feature panel.",meta:{Type:"Sample project",Scope:"False ceiling"}},
+ {t:"Complete 3BHK home",cat:"Full Home",h:400,c:0,d:"Every room designed, built and installed together by one team.",meta:{Type:"Sample project",Scope:"Complete interiors"}},
+ {t:"Compact modular kitchen",cat:"Modular Kitchen",h:320,c:5,d:"An L-shaped kitchen that fits a small footprint without feeling crowded.",meta:{Type:"Sample project",Scope:"Kitchen"}}];
+const VIDEOS=[ /* url: paste any YouTube link (watch, youtu.be or embed). Empty = placeholder. */
+ {t:"Home tour 01",cat:"Complete Interiors",dur:"",url:"",c:0},
+ {t:"Kitchen installation",cat:"Modular Kitchen",dur:"",url:"",c:1},
+ {t:"Wardrobe and bedroom",cat:"Wardrobe",dur:"",url:"",c:2}];
+const WHY=[["Custom Designs","Every unit is drawn to your room and your routine.","M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"],["Premium Quality","Seasoned boards, solid hardware and clean finishing.","M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"],["On-Time Delivery","A fixed schedule that we keep.","M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"],["Expert Craftsmanship","Skilled carpenters and installers on every site.","M3 21l9-9M14 4l6 6-3 3-6-6zM8 10l6 6"],["End-to-End Solutions","Design, manufacture and installation under one roof.","M4 12h16M4 6h16M4 18h16"]];
+const STEPS=[["Consultation","We visit, listen and take measurements."],["Design & Planning","Layouts and 3D views you can react to."],["Material Selection","Boards, finishes and hardware chosen with you."],["Manufacturing","Units are built to size in our workshop."],["Installation","Our team fits everything on site."],["Final Delivery","A walk-through and handover of your finished home."]];
+const ROOMS=[["Living room","Walnut panelling, soft seating and a TV wall that anchors the space."],["Modular kitchen","Clean lines, deep drawers and fittings made for daily use."],["Bedroom","A quiet, warm room with a headboard wall and concealed lighting."],["Wardrobes","Floor to ceiling storage with mirror doors and brass handles."],["TV and wall units","Slatted wood, a floating console and a backlit niche."],["False ceiling","Layered ceilings with cove lighting that sets the mood."]];
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const wood=(c,i)=>{const a=WOODS[c%6],b=WOODS[(c+i+2)%6];return `repeating-linear-gradient(${90+i*7}deg,${a} 0 6px,${b} 6px 9px,${a} 9px 17px,#00000022 17px 18px),radial-gradient(circle at 70% 20%,#B58A5855,transparent 55%)`};
+const ph=(o,i)=>o.img?`style="background:url(${o.img}) center/cover"`:`style="background:${wood(o.c,i)}"`;
+const ytId=u=>{const m=(u||"").match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?m[1]:null};
+const tel=p=>"+"+SITE.countryCode+p;
+
+/* ===== render data-driven sections ===== */
+$("#svc").innerHTML=SERVICES.map((s,i)=>`<article tabindex="0"><div class="ph" ${ph(s,i)}></div><div class="tx"><h3>${s.t}</h3><p>${s.d}</p><a href="#projects">Explore projects</a></div></article>`).join("");
+$("#gal").innerHTML=PROJECTS.map((p,i)=>`<button data-i="${i}" style="height:${p.h}px" aria-label="Open ${p.t}"><div class="ph" ${ph(p,i)}></div><span>${p.t}</span></button>`).join("");
+$("#vids").innerHTML=VIDEOS.map((v,i)=>`<button class="vc" data-i="${i}"><div class="th"><div class="ph" style="position:absolute;inset:0;background:${wood(v.c,i+3)}"></div><div class="pl"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></div>${v.dur?`<span class="du">${v.dur}</span>`:""}</div><h3>${v.t}</h3><small>${v.cat}</small></button>`).join("");
+$("#why").innerHTML=WHY.map(w=>`<div><svg viewBox="0 0 24 24"><path d="${w[2]}"/></svg><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
+$("#tl").insertAdjacentHTML("beforeend",STEPS.map((s,i)=>`<div class="st"><b>${i+1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join(""));
+$("#ppl").innerHTML=SITE.contacts.map(c=>`<a href="tel:${tel(c.phone)}">${c.name} <span>${c.phone}</span></a>`).join("");
+$("#ssel").innerHTML=SERVICES.map(s=>`<option>${s.t}</option>`).join("")+"<option>Complete home interiors</option>";
+$("#callb").href="tel:"+tel(SITE.contacts[0].phone);
+$("#wab").href="https://wa.me/"+SITE.countryCode+SITE.contacts[0].phone+"?text="+encodeURIComponent("Hello Robot Interiors, I would like a consultation.");
+
+/* ===== modals ===== */
+let lastF=null;
+const open=(m)=>{lastF=document.activeElement;m.classList.add("on");$(".x",m).focus();document.body.style.overflow="hidden"};
+const close=(m)=>{m.classList.remove("on");$("#vfb").innerHTML="";document.body.style.overflow="";lastF&&lastF.focus()};
+document.querySelectorAll(".modal").forEach(m=>{$(".x",m).onclick=()=>close(m);m.addEventListener("click",e=>{if(e.target===m)close(m)})});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.on").forEach(close)});
+$("#gal").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,p=PROJECTS[i];
+ $("#pvb").innerHTML=`<div class="im" ${ph(p,i)}></div><div><small class="mut">${p.cat}</small><h2>${p.t}</h2><p class="mut" style="margin-top:18px">${p.d}</p><dl>${Object.entries(p.meta).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><p style="margin-top:28px"><a class="btn fill" href="#contact" onclick="close($('#pm'))">Plan something similar</a></p></div>`;open($("#pm"))};
+$("#vids").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=VIDEOS[+b.dataset.i],id=ytId(v.url);
+ $("#vfb").innerHTML=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${v.t}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<div><h3 style="font-size:36px">${v.t}</h3><p class="mut">No YouTube link has been added for this video yet. Paste one into the url field of VIDEOS.</p></div>`;open($("#vm"))};
+$("#cform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const t=`Hello Robot Interiors, I am ${f.get("n")} (${f.get("p")}). I need: ${f.get("s")}. ${f.get("m")||""}`;
+ $("#fmsg").textContent="Opening WhatsApp with your request.";open_wa(t)};
+function open_wa(t){window.open("https://wa.me/"+SITE.countryCode+SITE.contacts[0].phone+"?text="+encodeURIComponent(t),"_blank","noopener")}
+
+/* ===== 3D showroom ===== */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const mobile=innerWidth<800||/Android|iPhone|iPad/i.test(navigator.userAgent);
+function hasGL(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}}
+let progress=0,glOK=hasGL()&&window.THREE;
+if(glOK)try{init3D()}catch(e){glOK=false;console.error(e)}
+function init3D(){
+ const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,powerPreference:"high-performance"});
+ R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+ R.shadowMap.enabled=!mobile;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=new THREE.Scene();S.background=new THREE.Color("#171411");S.fog=new THREE.Fog("#171411",18,48);
+ const cam=new THREE.PerspectiveCamera(48,1,.1,80);
+ /* procedural wood grain texture */
+ const tx=(base,dark)=>{const c=document.createElement("canvas");c.width=256;c.height=256;const g=c.getContext("2d");g.fillStyle=base;g.fillRect(0,0,256,256);
+  for(let i=0;i<90;i++){g.strokeStyle=dark;g.globalAlpha=.05+Math.random()*.12;g.lineWidth=1+Math.random()*2.5;const x=Math.random()*256;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+8,80,x-8,170,x+4,256);g.stroke()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t};
+ const T1=tx("#6B4534","#2B1A12"),T2=tx("#8a5a3c","#3a2418"),T3=tx("#3a281e","#120b07");
+ const mats={};const M=(k,o)=>mats[k]||(mats[k]=new THREE.MeshStandardMaterial(o));
+ const walnut=()=>M("w",{map:T1,roughness:.45,metalness:.05}),oak=()=>M("o",{map:T2,roughness:.5}),dark=()=>M("d",{map:T3,roughness:.4}),
+  gold=()=>M("g",{color:"#B58A58",roughness:.25,metalness:.9}),marble=()=>M("m",{color:"#E9E0D3",roughness:.18,metalness:.1}),
+  wall=()=>M("wl",{color:"#d8cdbd",roughness:.9}),fab=()=>M("f",{color:"#7a6a5a",roughness:1}),cream=()=>M("c",{color:"#F8F5EF",roughness:.7}),
+  glow=()=>M("gl",{color:"#ffd9a0",emissive:"#ffb865",emissiveIntensity:1.6}),black=()=>M("b",{color:"#0b0a09",roughness:.15,metalness:.4}),
+  burg=()=>M("bu",{color:"#5a1f26",roughness:.9}),mirror=()=>M("mi",{color:"#9a9a98",roughness:.05,metalness:1});
+ const add=(g,w,h,d,x,y,z,m,sh=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=sh;g.add(o);return o};
+ const rooms=[];
+ function shell(i,ceilM){const g=new THREE.Group();g.position.x=i*26;S.add(g);
+  add(g,22,.2,16,0,-.1,0,marble());add(g,22,7,.3,0,3.5,-7.5,wall());add(g,.3,7,16,-11,3.5,0,wall());add(g,.3,7,16,11,3.5,0,wall());add(g,22,.3,16,0,7,0,ceilM||cream());
+  const hl=new THREE.HemisphereLight("#ffe9cc","#2B211B",.55);g.add(hl);
+  const sp=new THREE.SpotLight("#ffcf8f",1.5,40,.9,.6);sp.position.set(2,6.6,3);sp.target.position.set(0,0,-3);g.add(sp,sp.target);
+  if(!mobile){sp.castShadow=true;sp.shadow.mapSize.set(768,768)}
+  const pl=new THREE.PointLight("#ffb865",.9,16);pl.position.set(-4,4.6,-2);g.add(pl);rooms.push(g);return g}
+ /* 0 Living */
+ let g=shell(0);
+ add(g,9,5.6,.25,0,2.8,-7.3,walnut());for(let k=-4;k<=4;k++)add(g,.08,5.6,.12,k,2.8,-7.1,dark());
+ add(g,6.5,.7,.9,0,1.5,-6.8,dark());add(g,3.6,2.1,.1,0,3.6,-7,black());add(g,6.5,.06,.06,0,1.1,-6.5,glow());
+ add(g,6,.5,2.4,0,.55,-1.2,fab());add(g,6,1.3,.6,0,1.2,-2.2,fab());add(g,.6,.9,2.4,-3,.95,-1.2,fab());add(g,.6,.9,2.4,3,.95,-1.2,fab());
+ [-2,0,2].forEach(x=>add(g,1.7,.4,1.7,x,.98,-1.1,x?cream():burg()));
+ add(g,7,.05,5,0,.03,-1.5,M("rg",{color:"#3a2a22",roughness:1}),false);add(g,2.2,.45,1.4,0,.3,.8,walnut());
+ add(g,.1,5,8,10.8,3.3,-1,M("win",{color:"#fff0d6",emissive:"#ffe7bd",emissiveIntensity:1.1}),false);
+ /* 1 Kitchen */
+ g=shell(1);
+ add(g,18,3.2,1.4,0,1.6,-6.7,oak());add(g,18,.15,1.5,0,3.28,-6.7,M("st",{color:"#e9e0d3",roughness:.2}));
+ for(let k=-8;k<=8;k+=2)add(g,.04,2.9,.05,k,1.6,-5.98,dark()),add(g,.06,.7,.06,k+.9,2.9,-5.95,gold());
+ add(g,18,2.4,.9,0,5.2,-7.1,walnut());for(let k=-8;k<=8;k+=3)add(g,.04,2.3,.05,k,5.2,-6.64,dark());
+ add(g,8,3.3,2.4,0,1.65,-.5,dark());add(g,8.3,.18,2.7,0,3.4,-.5,marble());[-3,0,3].forEach(x=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.36,24,16),glow());s.position.set(x,5.4,-.5);g.add(s)});
+ [-2.5,0,2.5].forEach(x=>{add(g,.9,.2,.9,x,2.2,2,black());add(g,.12,2.1,.12,x,1.1,2,gold())});
+ /* 2 Bedroom */
+ g=shell(2);
+ add(g,8,5.6,.3,0,2.8,-7.3,M("hb",{color:"#6b5446",roughness:1}));for(let k=-3.5;k<=3.5;k+=1.4)add(g,.05,5.6,.1,k,2.8,-7.1,gold());
+ add(g,6.4,.8,7,0,.6,-3.6,dark());add(g,6,.55,6.6,0,1.25,-3.5,cream());add(g,6,.35,2.2,0,1.6,-2,burg());[-2,2].forEach(x=>add(g,2.2,.3,1.2,x,1.7,-6,cream()));
+ [-4.8,4.8].forEach(x=>{add(g,1.5,1.3,1.4,x,.7,-6.4,walnut());const l=new THREE.Mesh(new THREE.SphereGeometry(.35,20,14),glow());l.position.set(x,2.1,-6.4);g.add(l)});
+ add(g,7,.07,.07,0,5.3,-7.05,glow());
+ /* 3 Wardrobe */
+ g=shell(3);
+ add(g,15,6.4,1.8,0,3.2,-6.6,dark());for(let k=0;k<6;k++){const x=-6.25+k*2.5,m=k%3===1?mirror():walnut();add(g,2.4,6.1,.1,x,3.2,-5.65,m);add(g,.07,1.3,.1,x+(k%2?-1:1)*1,3.2,-5.55,gold())}
+ add(g,15,.06,.06,0,6.35,-5.6,glow());add(g,15,.06,.06,0,.12,-5.6,glow());add(g,3,.4,3,2,.3,-1,fab());add(g,3,.3,.6,2,.8,-2.2,burg());
+ /* 4 TV unit */
+ g=shell(4);
+ add(g,14,6.4,.2,0,3.2,-7.4,dark());for(let k=-6.5;k<=6.5;k+=.5)add(g,.28,6.4,.3,k,3.2,-7.2,k%1?oak():walnut());
+ add(g,4,2.3,.12,0,3.6,-7,black());add(g,8,.6,1,0,1.6,-6.8,walnut());add(g,8,.05,.05,0,1.25,-6.4,glow());add(g,3,.1,.7,5,4.3,-6.9,oak());add(g,3,.1,.7,-5,3.3,-6.9,oak());add(g,3,.04,.04,5,4.2,-6.6,glow());
+ add(g,4,.7,2,0,.4,-1.5,cream());add(g,4,1.1,.6,0,1,-2.4,cream());
+ /* 5 False ceiling */
+ g=shell(5,M("cl",{color:"#efe7da",roughness:.8}));
+ add(g,17,.5,13,0,6.65,-1,M("cl2",{color:"#efe7da",roughness:.8}));add(g,12,.5,8,0,6.2,-1,M("cl3",{color:"#e5dccc",roughness:.8}));add(g,6,.35,3.5,0,5.85,-1,walnut());
+ [[12.3,8.3],[17.3,13.3]].forEach(([w,d])=>{add(g,w,.06,.08,0,6.38,-1+d/2,glow(),false);add(g,w,.06,.08,0,6.38,-1-d/2,glow(),false);add(g,.08,.06,d,w/2,6.38,-1,glow(),false);add(g,.08,.06,d,-w/2,6.38,-1,glow(),false)});
+ [-3,0,3].forEach(x=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.05,16),glow());s.position.set(x,6.2,-1);g.add(s)});
+ add(g,6,.45,2.2,0,.5,-1.5,fab());
+ /* dust motes */
+ const N=mobile?120:300,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos.set([(Math.random()*6-.5)*26,Math.random()*6,Math.random()*12-6],i*3)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:"#ffd9a0",size:.035,transparent:true,opacity:.5}));S.add(pts);
+ /* camera rig: [offsetX, y, startZ, endZ, lookY] per room */
+ const rig=[[0,3,12.5,8.5,2.6],[0,3.2,11,7,2.5],[0,3,12,8.5,2.5],[0,3.3,12,8.5,3.2],[0,3,12,8.5,2.8],[0,2.2,9,6,5.6]];
+ const mouse={x:0,y:0};addEventListener("pointermove",e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+ const cur={x:0,y:3,z:14,ly:2.6,lx:0};
+ function size(){const s=$("#stage");R.setSize(s.clientWidth,s.clientHeight,false);cam.aspect=s.clientWidth/s.clientHeight;cam.fov=cam.aspect<1?68:48;cam.updateProjectionMatrix()}
+ addEventListener("resize",size);size();
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ let t0=performance.now();
+ function frame(now){requestAnimationFrame(frame);if(document.hidden)return;
+  const p=Math.min(.9999,Math.max(0,progress))*6,i=Math.floor(p),f=p-i,A=rig[i],B=rig[Math.min(5,i+1)];
+  const dolly=Math.min(1,f/.7),hold=f>.7?ease((f-.7)/.3):0; /* dolly in during a room, then glide to the next */
+  const zA=A[2]+(A[3]-A[2])*dolly,zB=B[2];
+  const tx2=(i+hold)*26,ty=A[1]+(B[1]-A[1])*hold,tz=zA+(zB-zA)*hold,tl=A[4]+(B[4]-A[4])*hold;
+  const k=reduce?1:.08;cur.x+=(tx2-cur.x)*k;cur.y+=(ty-cur.y)*k;cur.z+=(tz-cur.z)*k;cur.ly+=(tl-cur.ly)*k;
+  const sway=reduce?0:Math.sin(now/3000)*.12;
+  cam.position.set(cur.x+mouse.x*.9+sway,cur.y-mouse.y*.4,cur.z);cam.lookAt(cur.x+mouse.x*.4,cur.ly,-3);
+  pts.position.x=cur.x-6;pts.rotation.y=now/60000;
+  R.render(S,cam)}
+ requestAnimationFrame(frame);
+ /* intro: lights come up while the camera moves into the room */
+ R.toneMappingExposure=.2;cur.z=15;
+ gsap.to(R,{toneMappingExposure:1.15,duration:2.6,ease:"power2.out",delay:.4});
+}
+if(!glOK){$("#stage").style.background="linear-gradient(120deg,#171411,#6B4534 60%,#B58A58)";$("#gl").remove()}
+
+/* ===== scroll choreography ===== */
+gsap.registerPlugin(ScrollTrigger);
+const cap=$("#cap"),capH=$("h2",cap),capP=$("p",cap),bar=$("#bar b");let shown=-1;
+ScrollTrigger.create({trigger:"#walk",start:"top top",end:"bottom bottom",onUpdate:s=>{progress=s.progress;bar.style.width=s.progress*100+"%";
+ const p=s.progress*6,i=Math.min(5,Math.floor(p)),f=p-i;
+ $("#hero").style.opacity=Math.max(0,1-s.progress*14);$("#hero").style.pointerEvents=s.progress>.06?"none":"auto";
+ const vis=s.progress>.05&&f>.08&&f<.7;cap.style.opacity=vis?1:0;
+ if(i!==shown&&s.progress>.04){shown=i;capH.textContent=ROOMS[i][0];capP.textContent=ROOMS[i][1]}}});
+cap.style.transition="opacity .6s";$("#hero").style.transition="opacity .5s";
+if(!reduce){
+ gsap.from("#hero h1",{y:40,opacity:0,duration:1.4,delay:1.4,ease:"power3.out"});gsap.from("#hero p,#hero .row",{opacity:0,duration:1.2,delay:2,stagger:.2});
+ gsap.from(".sv article",{opacity:0,y:50,stagger:.1,duration:.9,scrollTrigger:{trigger:"#svc",start:"top 80%"}});
+}
+ScrollTrigger.create({trigger:"#tl",start:"top 70%",end:"bottom 60%",scrub:true,onUpdate:s=>{$("#tl .fill").style.height=s.progress*100+"%"}});
+addEventListener("load",()=>setTimeout(()=>{const l=$("#load");l.style.opacity=0;setTimeout(()=>l.remove(),1000)},glOK?900:200));
+</script>
+</body>
+</html>
